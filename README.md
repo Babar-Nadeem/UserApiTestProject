@@ -43,34 +43,6 @@ The solution follows a **Client-Server Architecture** with clear separation of c
 - **Entity Framework Migrations** - Database schema management
 - **Dependency Injection** - Built-in IoC container
 
-## Project Structure
-
-```
-UserApiTestProject/
-├── Controllers/                 # API Controllers
-│   └── UsersController.cs      # User management endpoints
-├── Domain/
-│   └── Entities/               # Business entities
-│       └── User.cs            # User domain model
-├── Infrastructure/
-│   ├── Data/                  # Data access layer
-│   │   └── AppDbContext.cs   # Entity Framework context
-│   └── Repositories/          # Repository pattern implementation
-│       ├── IUserRepository.cs
-│       └── UserRepository.cs
-├── Services/                   # Business logic layer
-│   ├── IUserService.cs
-│   └── UserService.cs
-├── Migrations/                 # Database migrations
-├── Common/                     # Shared utilities
-│   └── PagedResult.cs         # Pagination support
-└── UserMvcApp/                # Frontend MVC application
-    ├── Controllers/           # MVC Controllers
-    ├── Models/               # View models and DTOs
-    ├── Services/             # API communication services
-    └── Views/                # Razor view templates
-```
-
 ## Communication Flow
 
 The two applications communicate through a well-defined HTTP-based interface:
@@ -85,9 +57,7 @@ The two applications communicate through a well-defined HTTP-based interface:
 ### Client Layer
 1. **UserMvcApp** consumes the API through `HttpClient`
 2. **UserApiService** abstracts API communication
-3. Handles JSON serialization/deserialization
-4. Implements error handling and fallback mechanisms
-5. Maps API responses to view models for presentation
+3. Maps API responses to view models for presentation
 
 ### Data Flow Example
 ```
@@ -102,47 +72,10 @@ User Request → MVC Controller → UserApiService → HTTP Request → API Cont
 - **Update User**: Modify existing user details
 - **Delete User**: Remove users from the system
 
-### Advanced Features
+### Features
 - **Pagination**: Efficient handling of large user datasets
-- **Error Handling**: Comprehensive error management across layers
 - **Async Operations**: Non-blocking I/O for better performance
 - **Clean Architecture**: Maintainable and testable codebase
-
-## Database Configuration
-
-The application uses SQL Server with the following connection details:
-- **Server**: Local SQL Express instance
-- **Database**: UserRecords
-- **Authentication**: Windows Integrated Security
-- **Encryption**: Enabled with trusted server certificate
-
-## Getting Started
-
-### Prerequisites
-- .NET 8.0 SDK
-- SQL Server or SQL Server Express
-- Visual Studio 2022 or VS Code
-
-### Running the Application
-
-1. **Start the API**:
-   ```bash
-   cd UserApiTestProject
-   dotnet run
-   ```
-   The API will be available at `https://localhost:7202`
-
-2. **Start the MVC App**:
-   ```bash
-   cd UserMvcApp
-   dotnet run
-   ```
-   The web application will be available at its configured port
-
-3. **Database Setup**:
-   ```bash
-   dotnet ef database update
-   ```
 
 ## API Endpoints
 
@@ -154,26 +87,6 @@ The application uses SQL Server with the following connection details:
 | PUT | `/api/users/{id}` | Update existing user |
 | DELETE | `/api/users/{id}` | Delete user |
 
-## Design Patterns Used
 
-- **Repository Pattern**: Data access abstraction
-- **Service Layer Pattern**: Business logic encapsulation
-- **Dependency Injection**: Loose coupling between components
-- **Model-View-Controller**: UI separation of concerns
-- **HTTP Client Pattern**: External API communication
 
-## Future Enhancements
 
-- User authentication and authorization
-- Advanced search and filtering capabilities
-- Real-time updates with SignalR
-- Caching layer for improved performance
-- Unit and integration tests
-- Docker containerization
-- CI/CD pipeline integration
-
-## Contributing
-
-This project serves as a learning resource and demonstration of modern .NET development practices. Feel free to explore the code and understand how the different layers interact to create a cohesive user management system.
-
-The architecture presented here can be extended to support more complex business requirements while maintaining clean code principles and separation of concerns.
